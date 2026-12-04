@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Opening Whoo Knew…</title>
+    <script>
+      var playStore = 'https://play.google.com/store/apps/details?id=com.serhatsamioglu.whooknew';
+      var appStore = 'https://apps.apple.com/app/id6829542354';
+      var userAgent = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(userAgent);
+      var isIOS = /iPhone|iPad|iPod/i.test(userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var storeUrl = isAndroid ? playStore : appStore;
+
+      window.location.replace(storeUrl);
+    </script>
+  </head>
+  <body>
+    <p>Opening the store…</p>
+    <p>
+      If you are not redirected,
+      <a href="https://apps.apple.com/app/id6829542354" id="store-link">open the app store</a>.
+    </p>
+    <script>
+      var storeLink = document.getElementById('store-link');
+      storeLink.href = isAndroid ? playStore : appStore;
+      storeLink.textContent = isAndroid ? 'open Google Play' : 'open the App Store';
+    </script>
+  </body>
+</html>
