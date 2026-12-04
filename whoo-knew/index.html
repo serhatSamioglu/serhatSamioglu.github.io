@@ -98,11 +98,6 @@
       .store strong {
         font-size: 20px;
       }
-      .store.soon {
-        background: transparent;
-        color: var(--text);
-        border: 1px dashed var(--perforation);
-      }
       .lock {
         margin: 0 auto 14px;
         padding: 28px 14px 16px;
@@ -243,27 +238,18 @@
       <p class="tagline" data-tr="Her gün şaşırtıcı bir bilgi">One surprising fact a day</p>
 
       <div class="stores">
-        <a class="store" href="https://apps.apple.com/app/id6829542354">
+        <a
+          class="store"
+          id="app-download"
+          href="https://apps.apple.com/app/id6829542354"
+          aria-label="Download Whoo Knew"
+        >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
-            />
+            <path d="M12 3a1 1 0 0 1 1 1v9.586l3.293-3.293a1 1 0 1 1 1.414 1.414l-5 5a1 1 0 0 1-1.414 0l-5-5a1 1 0 1 1 1.414-1.414L11 13.586V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z" />
           </svg>
           <span class="store-text">
-            <small data-tr="İndirin:">Download on the</small>
-            <strong>App Store</strong>
-          </span>
-        </a>
-        <a class="store" href="https://play.google.com/store/apps/details?id=com.serhatsamioglu.whooknew">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill-rule="evenodd"
-              d="M6.1 8.6 4.4 5.7a.7.7 0 0 1 1.2-.7l1.8 3A11 11 0 0 1 12 7c1.7 0 3.2.4 4.6 1l1.8-3a.7.7 0 0 1 1.2.7l-1.700 2.900A10.500 10.500 0 0 1 23 18H1a10.500 10.500 0 0 1 5.100-9.400ZM7.500 15.200a1.200 1.200 0 1 0 0-2.400 1.200 1.200 0 0 0 0 2.400Zm9 0a1.200 1.200 0 1 0 0-2.400 1.200 1.200 0 0 0 0 2.400Z"
-            />
-          </svg>
-          <span class="store-text">
-            <small data-tr="İndirin:">Get it on</small>
-            <strong>Google Play</strong>
+            <small id="download-caption" data-tr="Uygulamayı indir">Download the app</small>
+            <strong id="download-store">App Store</strong>
           </span>
         </a>
       </div>
@@ -346,6 +332,17 @@
         document.querySelectorAll('[data-tr]').forEach(function (element) {
           element.textContent = element.dataset.tr;
         });
+      }
+
+      var isAndroid = /Android/i.test(navigator.userAgent);
+      var downloadLink = document.getElementById('app-download');
+      var downloadStore = document.getElementById('download-store');
+      if (isAndroid) {
+        downloadLink.href = 'https://play.google.com/store/apps/details?id=com.serhatsamioglu.whooknew';
+        downloadStore.textContent = 'Google Play';
+      } else {
+        downloadLink.href = 'https://apps.apple.com/app/id6829542354';
+        downloadStore.textContent = 'App Store';
       }
     </script>
   </body>
